@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fde2e4, #e2f0f9);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      padding: 30px;
+      max-width: 420px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #444;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .moods button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: #f7cdd0;
+      color: #444;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .moods button:hover {
+      background: #f3b6bb;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 15px;
+      color: #444;
+      min-height: 60px;
+    }
+
+    .final {
+      margin-top: 25px;
+      font-weight: 600;
+      color: #333;
+      display: none;
+    }
+
+    .hearts {
+      position: fixed;
+      bottom: -20px;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      display: none;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff8fa3;
+      font-size: 20px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1 id="greeting">
+      Yash, my architect <span style="font-size:18px;">🏗️</span> 🤍
+    </h1>
+
+    <p>
+      Take a moment. Breathe.<br>
+      This space is just for you.
+    </p>
+
+    <div class="moods">
+      <button onclick="showMsg(0)">Feeling stressed</button>
+      <button onclick="showMsg(1)">Feeling tired</button>
+      <button onclick="showMsg(2)">Overthinking a lot</button>
+      <button onclick="showMsg(3)">Just need comfort</button>
+    </div>
+
+    <div class="message" id="msg"></div>
+
+    <div class="final" id="finalText">
+      No matter what you’re facing,<br>
+      I’ll stick by your side — always.<br><br>
+
+      <strong>I love you rasmalai 🤍</strong><br>
+      <em>Always you. Always us.</em>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const hour = new Date().getHours();
+    const greetingEl = document.getElementById("greeting");
+    const msgEl = document.getElementById("msg");
+
+    if (hour >= 5 && hour < 17) {
+      greetingEl.innerHTML =
+        "Good morning, Yash <span style='font-size:18px;'>🏗️</span> 🤍";
+    } else {
+      greetingEl.innerHTML =
+        "Good night, Yash <span style='font-size:18px;'>🏗️</span> 🤍";
+
+      msgEl.innerHTML =
+        "Rest now. Sleep peacefully and be calm.<br>" +
+        "Remember — <em>Always you. Always us.</em><br><br>" +
+        "<strong>I love youuu 🤍</strong>";
+    }
+
+    const messages = [
+      "Pause for a moment. Take a deep breath. You don’t have to fix everything today.",
+      "You’ve been doing your best. It’s okay to slow down and rest.",
+      "Not every thought needs an answer tonight. Let your mind breathe.",
+      "You don’t have to explain anything. You’re not alone."
+    ];
+
+    function showMsg(i) {
+      msgEl.innerText = messages[i];
+      document.getElementById("finalText").style.display = "block";
+      showHearts();
+    }
+
+    function showHearts() {
+      const hearts = document.getElementById("hearts");
+      hearts.style.display = "block";
+      hearts.innerHTML = "";
+      for (let i = 0; i < 15; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "♥";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = (3 + Math.random() * 2) + "s";
+        hearts.appendChild(h);
+      }
+    }
+  </script>
+
+</body>
+</html>
